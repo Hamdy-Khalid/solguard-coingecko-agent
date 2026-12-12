@@ -1,6 +1,8 @@
 # SolGuard — Autonomous Solana & CoinGecko AI Agent
 
 > **Powered by [CoinGecko API](https://www.coingecko.com/en/api)** • Built for the **Long Tail: AI Agents with CoinGecko Data** hackathon track.
+>
+> **Demo Video:** [Watch on YouTube](https://youtu.be/WR2GYX8d8YU)
 
 SolGuard is an autonomous, grounded Solana token due-diligence, pre-trade safety guard, and DEX pool scout agent. Every figure in SolGuard's risk memos and trade verdicts is traced directly to live **CoinGecko API / Onchain** endpoints, **Solana Mainnet RPC**, and **Jupiter Quote API**—with zero invented numbers.
 
