@@ -80,6 +80,12 @@ npm run mcp
 
 ---
 
+## Screenshots
+
+![SolGuard Token Due-Diligence Dashboard](docs/screenshots/dashboard-audit.png)
+
+---
+
 ## Attribution
 
 Market and DEX data **Powered by [CoinGecko API](https://www.coingecko.com/en/api)**.
