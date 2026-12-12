@@ -1,0 +1,23 @@
+{
+  "name": "solguard-coingecko-agent",
+  "version": "1.0.0",
+  "description": "Autonomous Solana Token Due-Diligence, Trade-Safety Guard, and Pool Scout AI Agent powered by CoinGecko API & Solana RPC",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "mcp": "node src/mcp.js",
+    "scout": "node src/cli.js scout",
+    "audit": "node src/cli.js audit",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "ai-agent",
+    "mcp",
+    "due-diligence",
+    "defi"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolGuard — Autonomous Solana &amp; CoinGecko AI Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>SolGuard AI Agent</h1>
+        <p class="subtitle">Grounded Solana Token Due-Diligence, Trade-Safety Guard &amp; Pool Scout</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <a class="cg-badge" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
+        Powered by CoinGecko API
+      </a>
+      <button id="connectWalletBtn" class="btn btn-outline">Connect Solana Wallet</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="audit">1. Token Due-Diligence</button>
+      <button class="tab" data-tab="guard">2. Trade-Safety Guard</button>
+      <button class="tab" data-tab="scout">3. Autonomous Pool Scout</button>
+      <button class="tab" data-tab="wallet">4. Wallet Audit</button>
+    </nav>
+
+    <!-- TAB 1: TOKEN DUE-DILIGENCE -->
+    <section id="tab-audit" class="panel active">
+      <div class="card">
+        <div class="input-row">
+          <input id="auditInput" type="text" placeholder="Enter Solana SPL mint address or ticker (e.g. JUP, BONK, WIF)..." value="JUP" />
+          <button id="runAuditBtn" class="btn btn-primary">Run Grounded Audit</button>
+        </div>
+        <div class="presets">
+          <span>Quick presets:</span>
+          <button class="chip" data-token="JUP">JUP</button>
+          <button class="chip" data-token="BONK">BONK</button>
+          <button class="chip" data-token="WIF">WIF</button>
+          <button class="chip" data-token="PYTH">PYTH</button>
+          <button class="chip" data-token="RAY">RAY</button>
+        </div>
+      </div>
+      <div id="auditResult" class="result-area"></div>
+    </section>
+
+    <!-- TAB 2: TRADE-SAFETY GUARD -->
+    <section id="tab-guard" class="panel">
+      <div class="card">
+        <h2>Pre-Trade Execution Guard (Jupiter DEX vs CoinGecko)</h2>
+        <p class="muted">Prevents autonomous agents from executing swaps when DEX quotes diverge from CoinGecko reference prices or liquidity is too thin.</p>
+        <div class="grid-3">
+          <div>
+            <label for="guardToken">Target Token (Mint or Ticker)</label>
+            <input id="guardToken" type="text" value="JUP" />
+          </div>
+          <div>
+            <label for="guardAmount">Trade Size (SOL)</label>
+            <input id="guardAmount" type="number" step="0.1" min="0.01" value="5" />
+          </div>
+          <div>
+            <label for="guardMaxGap">Max Allowed Price Gap (%)</label>
+            <input id="guardMaxGap" type="number" step="0.1" min="0.1" value="2.5" />
+          </div>
+        </div>
+        <div class="actions-end">
+          <button id="runGuardBtn" class="btn btn-primary">Verify Swap Safety</button>
+        </div>
+      </div>
+      <div id="guardResult" class="result-area"></div>
+    </section>
+
+    <!-- TAB 3: AUTONOMOUS POOL SCOUT -->
+    <section id="tab-scout" class="panel">
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h2>Autonomous Solana Pool Scout</h2>
+            <p class="muted">Screens live Solana DEX pools from CoinGecko Onchain API for thin liquidity, low volume, and zero-sell honeypot signals.</p>
+          </div>
+          <div class="btn-group">
+            <button id="scoutTrendingBtn" class="btn btn-primary">Scan Trending Pools</button>
+            <button id="scoutNewBtn" class="btn btn-outline">Scan New Pools</button>
+          </div>
+        </div>
+      </div>
+      <div id="scoutResult" class="result-area"></div>
+    </section>
+
+    <!-- TAB 4: WALLET AUDIT -->
+    <section id="tab-wallet" class="panel">
+      <div class="card">
+        <h2>Solana Wallet Portfolio &amp; Valuation</h2>
+        <p class="muted">Connect Phantom/Solflare or paste any Solana public address to value holdings using live CoinGecko Onchain prices.</p>
+        <div class="input-row">
+          <input id="walletInput" type="text" placeholder="Enter Solana wallet address (e.g. GThUX1Atko4tqhN2NaiTazWSeFWMuiUiswQrun..." />
+          <button id="runWalletBtn" class="btn btn-primary">Audit Wallet</button>
+        </div>
+      </div>
+      <div id="walletResult" class="result-area"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SolGuard AI Agent — Grounded on-chain &amp; market intelligence</span>
+    <span>Market &amp; DEX data <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Powered by CoinGecko API</a> • On-chain checks via Solana Mainnet RPC</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
